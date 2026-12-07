@@ -22,6 +22,9 @@ jobs:
 
       - run: git fetch --force --tags
 
+      - name: Require a v1 commit
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/v1
+
       - name: Publish
         run: |
           git config --global user.email "opencode@sst.dev"
